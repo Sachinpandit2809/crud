@@ -1,13 +1,20 @@
 package com.example.crud.controller;
 
-import com.example.crud.entity.Student;
-import com.example.crud.repository.StudentRepository;
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
-import java.util.Optional;
+import com.example.crud.entity.Student;
+import com.example.crud.repository.StudentRepository;
 
 @RestController
 public class StudentController {
@@ -45,7 +52,7 @@ public class StudentController {
     @DeleteMapping("/students/delete/{id}")
     public String removeStudent(@PathVariable int id){
       Student student =   studentRepository.findById(id).get();
-      String name = student.getName();
+      //String name = student.getName();
       studentRepository.delete(student);
 
 //      return name + " has been by deleted sachin " ;
