@@ -28,10 +28,11 @@ public class ProductController {
         return product;
     }
 
-    @PutMapping("/product/add")
+    @PostMapping("/product/add")
     @ResponseStatus(code = HttpStatus.CREATED)
-    public void createProduct(@RequestBody Product product){
-        productRepository.save(product);
+    public Product createProduct(@RequestBody Product product){
+       return  productRepository.save(product);
+
     }
 
     @PutMapping("/product/update/{productId}")
@@ -52,10 +53,16 @@ public class ProductController {
         if(product.getProductName() != null){
             p.setProductName(product.getProductName());
         }
-
-
-
-
         return productRepository.save(p);
     }
+
+    @DeleteMapping("/product/delete/{productId}") 
+    public Product removeProduct(@PathVariable Integer productId){
+        Product product = productRepository.findById(productId).get();
+        Product bk = product;
+       productRepository.delete(product);
+        // return "deleted";
+        return bk;
+    }
+
 }
