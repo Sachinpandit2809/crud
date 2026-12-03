@@ -1,11 +1,15 @@
 package com.example.crud.entity;
 
-import jakarta.annotation.Nullable;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
+
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+
+import jakarta.annotation.Nullable;
 
 public class CustomUserDetails implements UserDetails {
 
